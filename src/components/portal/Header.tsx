@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { usePortalState } from '../../lib/PortalStateContext';
 import { ShoppingCart, Bell, Wallet, ShieldCheck, Menu } from 'lucide-react';
 
@@ -43,14 +43,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, isMobil
     }
   };
 
-  const [dbgWidth, setDbgWidth] = useState(0);
-  useEffect(() => {
-    setDbgWidth(window.innerWidth);
-    const handler = () => setDbgWidth(window.innerWidth);
-    window.addEventListener('resize', handler);
-    return () => window.removeEventListener('resize', handler);
-  }, []);
-
   const usedCredit = currentUser.accountBalance || 0;
   const limit = currentUser.creditLimit || 1;
   const utilizationPercent = Math.min(100, Math.round((usedCredit / limit) * 100));
@@ -58,7 +50,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, isMobil
   /* ── Mobile header ─────────────────────────────────────────────────── */
   if (isMobile) {
     return (
-      <>
       <header
         style={{
           height: '56px', display: 'flex', alignItems: 'center',
@@ -105,14 +96,6 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab, isMobil
           <div style={{ width: '36px' }} />
         )}
       </header>
-      {/* DEBUG BAR — remove after confirming layout works */}
-      <div style={{ background: '#1a1a2e', padding: '3px 16px', fontSize: '10px', fontFamily: 'monospace', color: '#4ade80', borderBottom: '1px solid rgba(74,222,128,0.2)', display: 'flex', gap: '12px', flexShrink: 0 }}>
-        <span>isMobile: {String(isMobile)}</span>
-        <span>innerW: {dbgWidth}px</span>
-        <span>screen: {typeof window !== 'undefined' ? window.screen.width : '?'}px</span>
-        <span>MQ: {typeof window !== 'undefined' ? String(window.matchMedia('(max-width:767px)').matches) : '?'}</span>
-      </div>
-      </>
     );
   }
 
