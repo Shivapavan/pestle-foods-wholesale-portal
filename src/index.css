@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@source "../src";
+
+@theme {
+  --font-sans:    "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", monospace;
+
+  /* ── Dark Indigo / Violet — Pestle Foods v3 ──────────────────────
+     Reference: dark navy base #0B0D1A
+     Sidebar:   #111328
+     Cards:     #161929
+     Accent:    indigo #6366F1 → violet #8B5CF6
+     Cyan link: #22D3EE
+     Money:     #A78BFA (light violet)
+  ──────────────────────────────────────────────────────────────────*/
+
+  --color-brand-espresso:     #FFFFFF;      /* text "dark" → white in dark theme */
+  --color-brand-charcoal:     #E2E8F0;      /* headings */
+  --color-brand-cream:        #1E2238;      /* was light bg → now dark card alt */
+  --color-brand-cream-dark:   rgba(255,255,255,0.08); /* borders */
+  --color-brand-forest:       #6366F1;      /* was amber → now indigo */
+  --color-brand-forest-light: #8B5CF6;      /* hover → violet */
+  --color-brand-sage:         #94A3B8;      /* secondary text */
+  --color-brand-sage-light:   #1E2238;      /* subtle bg fill */
+  --color-brand-amber:        #22D3EE;      /* cyan for links/accents */
+  --color-brand-amber-light:  #67E8F9;      /* lighter cyan */
+}
+
+/* ── Base ──────────────────────────────────────────────────────────── */
+html, body {
+  background-color: #0B0D1A;
+  /* Ambient radial glows sit on top of the solid base */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 10% -8%, rgba(99,102,241,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 35% at 90% 100%, rgba(139,92,246,0.04) 0%, transparent 55%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  color: #E2E8F0;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Heading defaults ──────────────────────────────────────────────── */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -0.025em;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(99,102,241,0.5); }
+
+/* ── Animations ────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ── Mobile-first layout guards ───────────────────────────────────── */
+/* Belt-and-suspenders: hide sidebar on narrow screens regardless of JS */
+@media (max-width: 767px) {
+  .pestle-sidebar { display: none !important; }
+}
+
+/* ── Gradient utilities ────────────────────────────────────────────── */
+
+/* Warm amber/gold gradient text for hero headings — food brand appropriate */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 55%, #FDE68A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Primary gradient button — indigo to violet */
+.btn-spice {
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 50%, #8B5CF6 100%);
+  box-shadow: 0 1px 3px rgba(99,102,241,0.4), 0 4px 14px rgba(99,102,241,0.25);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-spice:hover {
+  background: linear-gradient(135deg, #5B50E8 0%, #7C7CF5 50%, #9D6FFA 100%);
+  box-shadow: 0 2px 6px rgba(99,102,241,0.55), 0 8px 24px rgba(99,102,241,0.3);
+  transform: translateY(-1px);
+}
+.btn-spice:active { transform: translateY(0); }
+.btn-spice:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Sidebar active state — purple gradient pill */
+.sidebar-active {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%) !important;
+  color: #FFFFFF !important;
+  border-left: none !important;
+  border-radius: 10px;
+}
+.sidebar-active svg { color: #FFFFFF !important; }
+
+/* Sidebar base */
+.sidebar-base {
+  background: #111328;
+}
+
+/* ── Cards / panels ────────────────────────────────────────────────── */
+.soft-shadow {
+  box-shadow: 0 1px 3px rgba(5,6,18,0.55), 0 4px 16px rgba(5,6,18,0.45);
+}
+
+/* White cards → dark card bg */
+.bg-white {
+  background-color: #161929 !important;
+}
+
+/* ── Header ────────────────────────────────────────────────────────── */
+header {
+  background-color: #111328 !important;
+  border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ── Input / select / textarea ─────────────────────────────────────── */
+input,
+select,
+textarea {
+  background-color: #1E2238 !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+  color: #E2E8F0 !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #6366F1 !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2) !important;
+  outline: none;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(148,163,184,0.5) !important;
+}
+
+/* ── Tailwind semantic overrides ───────────────────────────────────── */
+
+/* Page backgrounds → dark */
+.bg-brand-cream,
+.bg-brand-cream\/20,
+.bg-brand-cream\/25,
+.bg-brand-cream\/30,
+.bg-brand-cream\/40,
+.bg-brand-cream\/60 {
+  background-color: #1E2238 !important;
+}
+.hover\:bg-brand-cream\/20:hover,
+.hover\:bg-brand-cream\/25:hover,
+.hover\:bg-brand-cream\/30:hover,
+.hover\:bg-brand-cream\/60:hover {
+  background-color: #232842 !important;
+}
+.bg-brand-cream-dark,
+.hover\:bg-brand-cream-dark:hover {
+  background-color: #232842 !important;
+}
+.bg-brand-sage-light,
+.bg-brand-sage-light\/35 {
+  background-color: #1E2238 !important;
+}
+
+/* Text */
+.text-brand-espresso { color: #FFFFFF !important; }
+.text-brand-charcoal { color: #E2E8F0 !important; }
+.text-brand-sage     { color: #94A3B8 !important; }
+
+/* Sidebar/dark fills */
+.bg-brand-espresso { background-color: #111328 !important; }
+.bg-espresso       { background: #111328 !important; }
+
+/* Primary action — indigo */
+.bg-brand-forest              { background-color: #6366F1 !important; }
+.hover\:bg-brand-forest-light:hover { background-color: #8B5CF6 !important; }
+.text-brand-forest            { color: #818CF8 !important; }
+.hover\:text-brand-forest-light:hover { color: #A78BFA !important; }
+.border-brand-forest          { border-color: #6366F1 !important; }
+
+/* Cyan accent (replaces amber for links, badges, prices) */
+.bg-brand-amber          { background-color: #6366F1 !important; }
+.bg-brand-amber\/10      { background-color: rgba(99,102,241,0.12) !important; }
+.bg-brand-amber\/5       { background-color: rgba(99,102,241,0.06) !important; }
+.text-brand-amber        { color: #22D3EE !important; }
+.text-brand-amber-light  { color: #67E8F9 !important; }
+.border-brand-amber      { border-color: #22D3EE !important; }
+.border-brand-amber\/20  { border-color: rgba(34,211,238,0.2) !important; }
+.hover\:text-brand-amber:hover       { color: #22D3EE !important; }
+.hover\:text-brand-amber-light:hover { color: #67E8F9 !important; }
+
+/* Borders */
+.border-brand-cream-dark,
+.border-brand-cream-dark\/60,
+.border-brand-cream-dark\/50,
+.border-brand-cream-dark\/40,
+.border-brand-cream-dark\/30,
+.border-brand-cream-dark\/20,
+.border-brand-cream-dark\/10,
+.border-brand-cream-dark\/5 {
+  border-color: rgba(255,255,255,0.07) !important;
+}
+.border-brand-espresso\/30 { border-color: rgba(255,255,255,0.08) !important; }
+.border-brand-sage\/20     { border-color: rgba(148,163,184,0.15) !important; }
+.border-brand-sage\/25     { border-color: rgba(148,163,184,0.2) !important; }
+.border-brand-sage\/30     { border-color: rgba(148,163,184,0.2) !important; }
+
+/* ── Status badge overrides for dark theme ─────────────────────────── */
+
+/* Amber / pending */
+.bg-amber-50  { background-color: rgba(245,158,11,0.12) !important; }
+.bg-amber-100 { background-color: rgba(245,158,11,0.15) !important; }
+.text-amber-800 { color: #FCD34D !important; }
+.text-amber-900 { color: #FDE68A !important; }
+.border-amber-200 { border-color: rgba(245,158,11,0.25) !important; }
+
+/* Blue / confirmed */
+.bg-blue-50  { background-color: rgba(59,130,246,0.10) !important; }
+.bg-blue-100 { background-color: rgba(59,130,246,0.14) !important; }
+.text-blue-600 { color: #93C5FD !important; }
+.text-blue-800 { color: #BFDBFE !important; }
+.text-blue-900 { color: #DBEAFE !important; }
+.border-blue-200 { border-color: rgba(59,130,246,0.25) !important; }
+.text-blue-700 { color: #93C5FD !important; }
+
+/* Indigo / processing */
+.bg-indigo-50  { background-color: rgba(99,102,241,0.10) !important; }
+.bg-indigo-100 { background-color: rgba(99,102,241,0.14) !important; }
+.text-indigo-800 { color: #C7D2FE !important; }
+.text-indigo-900 { color: #E0E7FF !important; }
+.border-indigo-200 { border-color: rgba(99,102,241,0.25) !important; }
+
+/* Purple / shipped */
+.bg-purple-50  { background-color: rgba(139,92,246,0.10) !important; }
+.bg-purple-100 { background-color: rgba(139,92,246,0.14) !important; }
+.text-purple-800 { color: #DDD6FE !important; }
+.text-purple-900 { color: #EDE9FE !important; }
+.border-purple-200 { border-color: rgba(139,92,246,0.25) !important; }
+
+/* Emerald / delivered / paid */
+.bg-emerald-50  { background-color: rgba(16,185,129,0.10) !important; }
+.bg-emerald-100 { background-color: rgba(16,185,129,0.14) !important; }
+.text-emerald-400 { color: #6EE7B7 !important; }
+.text-emerald-600 { color: #34D399 !important; }
+.text-emerald-700 { color: #6EE7B7 !important; }
+.text-emerald-800 { color: #A7F3D0 !important; }
+.text-emerald-900 { color: #D1FAE5 !important; }
+.border-emerald-200 { border-color: rgba(16,185,129,0.25) !important; }
+
+/* Rose / cancelled */
+.bg-rose-50  { background-color: rgba(244,63,94,0.10) !important; }
+.bg-rose-100 { background-color: rgba(244,63,94,0.14) !important; }
+.text-rose-600 { color: #FB7185 !important; }
+.text-rose-700 { color: #FDA4AF !important; }
+.text-rose-800 { color: #FECDD3 !important; }
+.border-rose-200 { border-color: rgba(244,63,94,0.25) !important; }
+
+/* Red / overdue */
+.bg-red-50  { background-color: rgba(239,68,68,0.10) !important; }
+.bg-red-100 { background-color: rgba(239,68,68,0.14) !important; }
+.text-red-500  { color: #F87171 !important; }
+.text-red-700  { color: #FCA5A5 !important; }
+.text-red-800  { color: #FECACA !important; }
+.text-red-900  { color: #FEE2E2 !important; }
+.border-red-200  { border-color: rgba(239,68,68,0.25) !important; }
+.hover\:bg-red-50:hover    { background-color: rgba(239,68,68,0.15) !important; }
+.hover\:text-red-500:hover { color: #F87171 !important; }
+
+/* Red-600 alert banner — keep vivid */
+.bg-red-600  { background-color: #DC2626 !important; }
+.border-red-700 { border-color: #B91C1C !important; }
+
+/* ── Divide / divide-y overrides ───────────────────────────────────── */
+[class*="divide-brand-cream-dark"] > * + * {
+  border-color: rgba(255,255,255,0.06) !important;
+}
+[class*="divide-brand-cream"] > * + * {
+  border-color: rgba(255,255,255,0.05) !important;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Skeleton shimmer ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #1E2238 25%, #252B44 50%, #1E2238 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 6px;
+}

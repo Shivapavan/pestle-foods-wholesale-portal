@@ -1,0 +1,6 @@
+{
+  "name": "Pestle Foods Wholesale Portal",
+  "description": "An interactive, highly polished wholesale ordering and distributor ledger platform for premium artisan foods, coffee, and dairy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
